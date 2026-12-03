@@ -19,3 +19,75 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
 @media print{body{background:white;color:black}body:has(dialog[open] .receipt) .shell{display:none}body:has(dialog[open] .receipt) dialog{position:static;display:block;box-shadow:none;border:0;max-height:none;width:100%;color:#000;background:#fff}dialog::backdrop{background:none}.receipt,.print-sheet{color:#000}.topbar,.sidebar,.dialog-head,.dialog-footer,.page-head .actions,.report-range input{display:none!important}.shell,.shell.collapsed{display:block}main{padding:0}.panel,.metric{break-inside:avoid;background:white;color:black;border-color:#ddd}.report-range{padding:4px}.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 @media(max-width:760px){.topbar{flex-wrap:wrap;row-gap:4px}.topbar-end{position:static}.topbar .live-clock{display:flex;position:absolute;left:14px;bottom:5px;font-size:10px;gap:5px}.live-clock span:first-of-type,.live-clock i{display:inline}.topbar{padding-bottom:23px}.live-clock i{height:9px}}
+
+/* Site-wide navigation and photo-led entry pages */
+.site-shell{display:block;--site-width:1230px}
+.site-header,.entry>header{background:#111113;color:#fff;position:relative;z-index:22}
+.site-navbar,.entry>header{max-width:1230px;margin:auto;min-height:70px;padding:0 28px;display:flex;align-items:center;gap:26px}
+.site-brand{margin-right:auto}
+.site-navbar .brand-mark,.entry .brand-mark{background:#fff;color:#111113}
+.site-navbar .brand strong,.entry .brand strong{font-size:20px;letter-spacing:-.055em}
+.site-nav,.site-group>button,.site-account{display:flex;align-items:center;gap:23px}
+.site-nav>a,.site-group>button{color:#ccc;font-size:14px;padding:24px 0;white-space:nowrap}
+.site-nav>a.active,.site-group>button.selected,.site-group>button:hover,.site-nav>a:hover{color:#fff}
+.site-nav>a.active,.site-group>button.selected{text-decoration:underline;text-underline-offset:7px}
+.site-group{position:relative}
+.site-group>button{gap:5px}
+.site-account{gap:9px}
+.site-account .icon-btn,.site-account .profile-trigger{color:#fff}
+.site-account .icon-btn:hover{background:#27272a}
+.site-account .profile-menu{color:var(--text)}
+.site-dropdown{position:absolute;top:100%;right:0;min-width:192px;padding:6px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 9px 24px #0002;border-radius:7px}
+.site-dropdown a{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:5px;white-space:nowrap}
+.site-dropdown a:hover,.site-dropdown a.active{background:var(--wash)}
+.site-dropdown a small{margin-left:auto}
+.site-toggle{display:none}
+.site-utility{position:relative;z-index:11;max-width:var(--site-width);margin:auto;padding:12px 28px;display:flex;gap:17px;align-items:center;border-bottom:1px solid var(--border)}
+.site-utility .breadcrumbs{margin-right:auto}
+.site-shell main{max-width:var(--site-width);padding:30px 28px 53px}
+.site-shell .page-head{padding:8px 0 18px;border-bottom:1px solid var(--border)}
+.site-shell .page-head h1{font-size:clamp(30px,4vw,47px)}
+.site-footer{max-width:var(--site-width);display:flex;justify-content:space-between;gap:12px;margin:auto;padding:20px 28px 28px;border-top:1px solid var(--border);font-size:13px;color:var(--secondary)}
+.site-footer a{text-decoration:underline;text-underline-offset:3px}
+.home-hero,.entry-image{color:#fff;background-color:#18181b;background-image:linear-gradient(90deg,#0b0b0ded 0%,#111114a8 48%,#0b0b0d24 100%),url('./assets/gym-floor.webp');background-position:center;background-size:cover}
+.home-hero{min-height:325px;display:flex;align-items:end;padding:clamp(23px,5vw,52px);border-radius:9px}
+.home-hero p{font-size:13px;font-weight:660;text-transform:uppercase;letter-spacing:.12em;color:#f1f1f1}
+.home-hero h1,.entry-image h1{font-size:clamp(43px,7vw,84px);line-height:1;letter-spacing:-.075em;margin:9px 0 18px;font-weight:730}
+.home-hero .btn{min-height:39px}
+.home-hero .btn.primary{background:#fff;border-color:#fff;color:#111113}
+.home-hero .btn.ghost{background:#171719a8;color:#fff;border-color:#ffffff70}
+.home-hero .btn.ghost:hover{background:#27272a}
+.home-section{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:27px}
+.home-section h2{font-size:24px}
+.entry{background:var(--surface);min-height:100dvh}
+.entry>header{max-width:none;justify-content:space-between}
+.entry>header>span{color:#ccc}
+.entry-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(350px,1fr);max-width:none;padding:0;min-height:calc(100dvh - 70px)}
+.entry-image{display:flex;flex-direction:column;justify-content:end;padding:clamp(28px,6vw,96px);min-height:410px}
+.entry-image p{max-width:32ch;font-size:clamp(15px,2vw,20px);color:#ededed}
+.entry-form{margin:0;display:grid;place-items:center;padding:30px}
+.entry-form .login-card{border:0;padding:0}
+.entry-form .login-heading{margin-top:0}
+.entry-form .login-heading h2{font-size:34px}
+.entry-form .login-card form>.btn{min-height:42px}
+@media(max-width:760px){
+  .site-navbar,.entry>header{min-height:59px;padding:0 14px;gap:10px}
+  .site-toggle{display:inline-flex;color:#fff}
+  .site-toggle:hover:not(:disabled){background:#27272a}
+  .site-nav{display:none}
+  .site-nav.is-open{position:absolute;inset:100% 0 auto;display:grid;gap:0;background:#111113;padding:6px 14px 14px;border-top:1px solid #39393b}
+  .site-nav>a,.site-group>button{padding:9px 4px}
+  .site-dropdown{position:static;box-shadow:none;margin:0 0 6px}
+  .site-account{gap:3px}
+  .site-utility{padding:9px 14px;gap:8px;flex-wrap:wrap}
+  .site-utility .global-search{width:min(48%,225px)}
+  .site-utility .live-clock{display:flex;font-size:10px;width:100%;gap:5px}
+  .site-utility .live-clock span:first-of-type,.site-utility .live-clock i{display:inline}
+  .site-shell main{padding:18px 13px 30px}
+  .site-footer{padding:16px 14px}
+  .home-hero{min-height:232px;background-position:62% center}
+  .entry-main{display:block}
+  .entry-image{min-height:235px;background-position:center 57%}
+  .entry-form{padding:26px 20px 38px}
+}
+@media print{.site-header,.site-utility,.site-footer{display:none!important}.site-shell main{padding:0}}

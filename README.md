@@ -64,3 +64,7 @@ Historical reports evaluate membership dates, cancellation timestamps, and payme
 - `tests/workflows.test.js` covers record creation and editing, calendar boundaries, renewals, payments, attendance, cash reporting, conflict detection, and JSON round trips.
 
 A future backend can replace the snapshot adapter with API calls and move the same business rules into server-side validation. Use database transactions for renewals and corrections, database constraints for period overlap and record IDs, server-authoritative time, real authentication, role-based authorization, and an audit log. Migrate versioned JSON backups through a validated import.
+
+## Image credit
+
+The sign-in and overview pages use a locally bundled [gym interior photo from Unsplash](https://images.unsplash.com/photo-1534438327276-14e5300c3a48). The image illustrates the workspace design.

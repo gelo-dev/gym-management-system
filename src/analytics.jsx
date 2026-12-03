@@ -99,7 +99,10 @@ export function Dashboard() {
     ['Net cash collections',money(byMonth.net),Building2],['Outstanding balances',money(stats.outstanding),CircleAlert],
   ]
   return <>
-    <Heading title="Overview" description="Here’s what’s happening at your gym today."><Link className="btn" to="/reports">View reports</Link><button className="btn primary" onClick={()=>open({kind:'register'})}><UserPlus size={16}/> Register member</button></Heading>
+    <section className="home-hero" aria-labelledby="home-title"><div><p>{s.settings.gymName}</p><h1 id="home-title">Gym overview</h1>
+      <div className="actions"><button className="btn primary" onClick={()=>open({kind:'attendance'})}><ScanLine size={16}/> Check in member</button><button className="btn ghost" onClick={()=>open({kind:'register'})}><UserPlus size={16}/> Register member</button></div>
+    </div></section>
+    <div className="home-section"><h2>At a glance</h2><Link className="sub-link" to="/reports">View reports</Link></div>
     <div className="metric-grid">{metrics.map(([label,value,icon,detail])=><Metric key={label} {...{label,value,icon,detail}}/>)}</div>
     <div className="dashboard-main">
       <Panel title="Monthly revenue" description="Net membership payment collections over time." action={<select aria-label="Revenue time range" value={span} onChange={e=>setSpan(e.target.value)}>{monthOptions.map(([value,label])=>option(value,label))}</select>}>

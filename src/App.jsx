@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Users, CalendarDays, ScanLine, CreditCard, ReceiptText, ChartNoAxesCombined, Layers3, Bell, Settings as SettingsIcon, PanelLeftClose, PanelLeftOpen, Dumbbell, ChevronDown, ChevronRight, Search, Menu, X, LogOut, Eye, EyeOff, LockKeyhole, Clock3, CircleHelp } from 'lucide-react'
+import { LayoutDashboard, Users, CalendarDays, ScanLine, CreditCard, ReceiptText, ChartNoAxesCombined, Layers3, Bell, Settings as SettingsIcon, Dumbbell, ChevronDown, ChevronRight, Search, Menu, X, LogOut, Eye, EyeOff, Clock3, CircleHelp } from 'lucide-react'
 import { useClock, useStore, useSession } from './context'
 import { ActionProvider } from './forms'
 import { Avatar, Field, matches } from './ui'
@@ -28,9 +28,9 @@ function Login() {
       try {session(true)}catch{setError('This browser has blocked demo session storage.')}
     } else setError('Incorrect username or password.')
   }
-  return <div className="login"><div className="login-card"><Brand subtitle="Gym management"/><div className="login-heading"><div className="login-icon"><LockKeyhole size={21}/></div><h1>Sign in to GYMCORE</h1><p>Access your gym management workspace.</p></div>
+  return <div className="entry"><header><Brand/><span>Staff access</span></header><main className="entry-main"><section className="entry-image"><h1>Run your gym.</h1><p>Manage memberships, check-ins, and payments from one place.</p></section><section className="entry-form"><div className="login-card"><div className="login-heading"><h2>Staff sign-in</h2><p>Enter your details to open the gym workspace.</p></div>
   <form onSubmit={submit}><Field label="Username"><input name="username" autoComplete="username" placeholder="Enter username" required/></Field><Field label="Password"><div className="password"><input name="password" aria-label="Password" type={show?'text':'password'} autoComplete="current-password" placeholder="Enter password" required/><button type="button" className="icon-btn" aria-label={show?'Hide password':'Show password'} onClick={()=>setShow(!show)}>{show?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></Field>{error&&<div className="notice" role="alert">{error}</div>}<button className="btn primary">Sign in</button></form>
-  <div className="login-demo"><CircleHelp size={17}/><div><strong>Demonstration access</strong><p><code>admin</code> / <code>admin123</code></p><small>Demo sign-in provides no security for browser storage.</small></div></div></div></div>
+  <div className="login-demo"><CircleHelp size={17}/><div><strong>Demonstration access</strong><p><code>admin</code> / <code>admin123</code></p><small>Demo sign-in provides no security for browser storage.</small></div></div></div></section></main></div>
 }
 function LiveClock() {
   const now=useClock()
@@ -62,38 +62,50 @@ function Shell() {
   const {state,error}=useStore()
   const {session}=useSession()
   const location=useLocation()
-  const [collapsed,setCollapsed]=useState(false)
   const [drawer,setDrawer]=useState(false)
+  const [section,setSection]=useState('')
+  const navigation=useRef()
   const [menu,setMenu]=useState(false)
   const profile=useRef()
   useEffect(()=>{
-    if(!menu&&!drawer)return
-    const escape=e=>{if(e.key==='Escape'){setDrawer(false);setMenu(false)}}
-    const click=e=>{if(profile.current&&!profile.current.contains(e.target))setMenu(false)}
+    if(!menu&&!drawer&&!section)return
+    const escape=e=>{if(e.key==='Escape'){setDrawer(false);setMenu(false);setSection('')}}
+    const click=e=>{if(profile.current&&!profile.current.contains(e.target))setMenu(false);if(navigation.current&&!navigation.current.contains(e.target)){setDrawer(false);setSection('')}}
     document.addEventListener('keydown',escape)
     document.addEventListener('pointerdown',click)
     return ()=>{document.removeEventListener('keydown',escape);document.removeEventListener('pointerdown',click)}
-  },[menu,drawer])
+  },[menu,drawer,section])
   const unread=state.notifications.filter(n=>!n.isRead).length
   const base='/'+location.pathname.split('/')[1]
   const label=pages.find(([path])=>path===base)?.[1]??'Overview'
   const member=location.pathname.startsWith('/members/')?state.members.find(m=>m.id===location.pathname.split('/')[2]):null
-  return <ActionProvider><div className={'shell'+(collapsed?' collapsed':'')}>
-    {drawer&&<button className="drawer-overlay" aria-label="Close navigation" onClick={()=>setDrawer(false)}/>}
-    <aside className={'sidebar'+(drawer?' is-open':'')} aria-label="Main navigation">
-      <div className="sidebar-top"><Brand logo={state.settings.gymLogo} subtitle={state.settings.gymName}/><button className="icon-btn collapse-control" onClick={()=>setCollapsed(!collapsed)} aria-label={collapsed?'Expand sidebar':'Collapse sidebar'}>{collapsed?<PanelLeftOpen size={17}/>:<PanelLeftClose size={17}/>}</button><button className="icon-btn drawer-close" onClick={()=>setDrawer(false)} aria-label="Close navigation"><X size={18}/></button></div>
-      <nav>{groups.map(([title,items])=><div className="nav-group" key={title}><h2>{title}</h2>{items.map(([path,name,Icon])=><NavLink key={path} title={name} to={path} end={path==='/'} onClick={()=>setDrawer(false)}><Icon size={17}/><span>{name}</span>{path==='/notifications'&&unread>0&&<small>{unread>99?'99+':unread}</small>}</NavLink>)}</div>)}</nav>
-      <div className="sidebar-profile"><Avatar name="Gym Admin"/><span><b>Gym Admin</b><small>Administrator</small></span><button className="icon-btn" title="Log out" aria-label="Log out" onClick={()=>session(false)}><LogOut size={16}/></button></div>
-    </aside>
-    <div className="workspace"><header className="topbar">
-      <button className="icon-btn drawer-open" aria-label="Open navigation" onClick={()=>setDrawer(true)}><Menu size={21}/></button>
-      <div className="breadcrumbs"><span>Workspace</span><ChevronRight size={14}/>{member?<><Link to="/members">Members</Link><ChevronRight size={14}/><strong>{member.fullName}</strong></>:<strong>{label}</strong>}</div>
-      <div className="topbar-end"><GlobalSearch/><LiveClock/><Link className="icon-btn bell" aria-label={`Notifications, ${unread} unread`} to="/notifications"><Bell size={18}/>{unread>0&&<i/>}</Link>
+  function closeNav(){setDrawer(false);setSection('')}
+  return <ActionProvider><div className="shell site-shell">
+    <header className="site-header"><div className="site-navbar">
+      <Link to="/" className="site-brand" onClick={closeNav} aria-label="GYMCORE overview"><Brand logo={state.settings.gymLogo}/></Link>
+      <div className="site-navigation" ref={navigation}>
+        <button className="icon-btn site-toggle" aria-label={drawer?'Close navigation':'Open navigation'} aria-expanded={drawer} aria-controls="site-nav" onClick={()=>setDrawer(!drawer)}>{drawer?<X size={20}/>:<Menu size={20}/>}</button>
+        <nav id="site-nav" className={drawer?'site-nav is-open':'site-nav'} aria-label="Main navigation">
+          <NavLink to="/" end onClick={closeNav}>Overview</NavLink>
+          {groups.map(([title,items])=>{
+            const links=items.filter(([path])=>path!=='/')
+            return <div className="site-group" key={title}>
+              <button className={links.some(([path])=>path===base)?'selected':''} aria-expanded={section===title} onClick={()=>setSection(section===title?'':title)}>{title==='Workspace'?'Gym':title}<ChevronDown size={13}/></button>
+              {section===title&&<div className="site-dropdown">{links.map(([path,name,Icon])=><NavLink key={path} to={path} onClick={closeNav}><Icon size={16}/>{name}{path==='/notifications'&&unread>0&&<small>{unread>99?'99+':unread}</small>}</NavLink>)}</div>}
+            </div>
+          })}
+        </nav>
+      </div>
+      <div className="site-account"><Link className="icon-btn bell" aria-label={`Notifications, ${unread} unread`} to="/notifications" onClick={closeNav}><Bell size={18}/>{unread>0&&<i/>}</Link>
       <div className="header-profile" ref={profile}><button className="profile-trigger" aria-label="Admin menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}><Avatar name="Gym Admin"/><ChevronDown size={14}/></button>{menu&&<div className="profile-menu"><strong>Gym Admin</strong><small>Administrator</small><Link to="/settings" onClick={()=>setMenu(false)}><SettingsIcon size={15}/> Settings</Link><button onClick={()=>session(false)}><LogOut size={15}/> Log out</button></div>}</div></div>
-    </header><main>
+    </div></header>
+    <div className="workspace"><div className="site-utility">
+      <div className="breadcrumbs">{member?<><Link to="/members">Members</Link><ChevronRight size={14}/><strong>{member.fullName}</strong></>:<strong>{label}</strong>}</div>
+      <GlobalSearch/><LiveClock/>
+    </div><main>
       {error&&location.pathname!=='/settings'&&<div className="notice">Local records need attention. <Link to="/settings">Open data settings</Link></div>}
       <Routes>{pages.map(([path,,,Component])=><Route key={path} path={path} element={<Component/>}/>)}<Route path="/members/:id" element={<MemberProfile/>}/><Route path="*" element={<Navigate replace to="/"/>}/></Routes>
-    </main></div>
+    </main><footer className="site-footer"><span>{state.settings.gymName}</span><Link to="/settings">Workspace settings</Link></footer></div>
   </div></ActionProvider>
 }
 export function App() {
