@@ -1,12 +1,13 @@
 import { addMonths, addDays, addYears, format } from 'date-fns'
 import { TZDate } from '@date-fns/tz'
+import { emptyWebsite } from './website-content.js'
 
 export const DAY = 86_400_000
 export const methods = ['Cash', 'GCash', 'Maya', 'Bank Transfer', 'Other']
 export const categories = ['Electricity','Water','Rent','Equipment','Maintenance','Cleaning Supplies','Staff Salary','Other']
 export const statuses = ['Active','Expiring Soon','Expired','Upcoming','Pending Payment','Cancelled','No Membership']
 export const defaults = {
-  gymName:'AG Fitness GYM', gymAddress:'', gymPhone:'', gymEmail:'', gymLogo:'', gymHours:'', gymAbout:'',
+  gymName:'AG Fitness GYM', gymAddress:'', gymPhone:'', gymEmail:'', gymLogo:'', gymHours:'', gymAbout:'', website:{...emptyWebsite},
   defaultPlanId:'standard', defaultFee:'', expirationWarningDays:7, timezone:'Asia/Manila',
   theme:'light', duration:1, durationUnit:'month', lastBackupAt:null, schemaVersion:1,
 }

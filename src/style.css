@@ -156,3 +156,29 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
   .visitor-about-photo{min-height:225px}
   .visitor-footer .visitor-wrap{min-height:0;gap:12px;flex-wrap:wrap;padding-block:15px}
 }
+
+/* Gym information and community sections */
+.gym-equipment{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,76px);padding-block:clamp(34px,7vw,84px);margin-top:0}
+.gym-equipment figure,.visitor-about figure{margin:0;min-width:0}
+.gym-equipment img{width:100%;height:clamp(235px,35vw,425px);object-fit:cover;display:block;border-radius:9px}
+.gym-equipment figcaption,.gym-caption{color:var(--muted);font-size:12px;margin-top:7px}
+.gym-equipment h2,.gym-location h2,.gym-card-grid h2{font-size:clamp(22px,3vw,35px);line-height:1.13;margin:8px 0 12px}
+.gym-equipment p:not(.visitor-kicker),.gym-card-grid p,.gym-location p{color:var(--secondary);margin-bottom:13px}
+.gym-equipment ul{list-style:disc;padding-left:19px;color:var(--secondary);margin-bottom:16px}
+.gym-equipment li+li{margin-top:3px}
+.gym-copy{white-space:pre-line;overflow-wrap:anywhere}
+.gym-community{background:var(--wash);margin-top:0;padding-block:clamp(26px,5vw,58px)}
+.gym-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.gym-card-grid>article,.gym-card-grid>section{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:clamp(17px,3vw,32px);min-width:0}
+.gym-card-grid h3{font-size:17px;font-weight:650;overflow-wrap:anywhere}
+.gym-card-grid time,.gym-card-grid figcaption{display:block;color:var(--secondary);font-size:13px;margin:5px 0 12px}
+.gym-card-grid blockquote{border-inline-start:2px solid var(--border);padding-inline-start:13px;margin-bottom:11px;font-size:17px}
+.gym-card-grid figure{margin-bottom:13px}
+.gym-location{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:16px;border-block:1px solid var(--border);padding-block:24px;margin-block:clamp(28px,6vw,62px) 20px}
+.gym-location h2{margin-top:0}
+.gym-location p:last-child{margin-bottom:0}
+@media(max-width:760px){
+  .gym-equipment,.gym-card-grid{grid-template-columns:minmax(0,1fr)}
+  .gym-location{grid-template-columns:auto minmax(0,1fr)}
+  .gym-location>.btn{grid-column:2;justify-self:start}
+}

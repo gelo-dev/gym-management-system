@@ -74,3 +74,9 @@ A future backend can replace the snapshot adapter with API calls and move the sa
 ## Image credit
 
 The sign-in and overview pages use a locally bundled [gym interior photo from Unsplash](https://images.unsplash.com/photo-1534438327276-14e5300c3a48). The image illustrates the workspace design.
+
+## Homepage and About Us content
+
+In **Settings → Website content**, staff can add the actual equipment list, one featured event, an approved member quote, member milestones, and management information. Dated events stop appearing after their scheduled day in the gym's timezone. **Gym information** supplies the location and opening hours. These edits use the existing browser-local storage and travel with exported JSON backups.
+
+The equipment showcase uses an [illustrative training photo from Unsplash](https://images.unsplash.com/photo-1517836357463-d25dfeac3438).

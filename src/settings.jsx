@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { websiteFields, websiteSchema } from './website-content'
 import { Download, Upload, HardDrive, RotateCcw, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useStore } from './context'
@@ -9,7 +10,7 @@ import { Heading, Panel, Field, Modal, option, useFormat } from './ui'
 import { empty, seed, download, parseBackup, serialize, csv } from './storage'
 import { iso, cents, memberName } from './domain'
 
-const schema=z.object({gymName:z.string().trim().min(1,'Enter a gym name.'),gymAddress:z.string(),gymHours:z.string().trim(),gymAbout:z.string().trim().max(1200),gymPhone:z.string(),gymEmail:z.union([z.email(),z.literal('')]),defaultPlanId:z.string(),defaultFee:z.string(),expirationWarningDays:z.coerce.number().int().min(0).max(365),timezone:z.string().min(1),theme:z.enum(['light','dark','system']),duration:z.coerce.number().int().min(1).max(120),durationUnit:z.enum(['week','month','quarter','year'])})
+const schema=z.object({gymName:z.string().trim().min(1,'Enter a gym name.'),gymAddress:z.string(),gymHours:z.string().trim(),gymAbout:z.string().trim().max(1200),website:websiteSchema,gymPhone:z.string(),gymEmail:z.union([z.email(),z.literal('')]),defaultPlanId:z.string(),defaultFee:z.string(),expirationWarningDays:z.coerce.number().int().min(0).max(365),timezone:z.string().min(1),theme:z.enum(['light','dark','system']),duration:z.coerce.number().int().min(1).max(120),durationUnit:z.enum(['week','month','quarter','year'])})
 const exports={
   members:[['Member ID','Full name','Phone','Email','Address','Registered','Archived','Notes'],(_,m)=>[m.memberCode,m.fullName,m.phone,m.email,m.address,m.registeredAt,m.isArchived,m.notes]],
   payments:[['Transaction ID','Member','Member ID','Membership ID','Date','Method','Reference','Amount PHP','Type','Notes'],(s,p)=>[p.transactionCode,memberName(s,p.memberId),s.members.find(m=>m.id===p.memberId)?.memberCode,p.membershipId,p.paidAt,p.paymentMethod,p.referenceNumber,(p.recordType==='reversal'?-1:1)*p.amountCentavos/100,p.recordType,p.notes]],
@@ -71,6 +72,14 @@ export function Settings() {
   return <><Heading title="Settings" description="Configure your gym, membership defaults, appearance, and local data."/>{error&&<div className="notice">Saved data could not be loaded. Import a valid backup or reset the application. {error}</div>}
     <form className="settings-form" onSubmit={handleSubmit(save)} noValidate>
       <Panel title="Gym information" description="Shown on the gym website, in the workspace, and on payment acknowledgments."><div className="form-grid">{input('gymName','Gym name')}{input('gymAddress','Gym address')}{input('gymPhone','Contact number',{type:'tel'})}{input('gymEmail','Email',{type:'email'})}{input('gymHours','Opening hours',{placeholder:'e.g. Monday–Saturday, 6 AM–9 PM'})}<Field label="About the gym" wide error={errors.gymAbout?.message}><textarea {...register('gymAbout')} maxLength={1200}/></Field><Field label="Gym logo (optional)" wide><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={logoFile}/></Field>{logo&&<div className="actions wide"><img className="logo-preview" src={logo} alt="Gym logo"/><button type="button" className="btn" onClick={()=>setLogo('')}>Remove logo</button></div>}</div></Panel>
+      <Panel title="Website content" description="Add verified gym details and feedback you have permission to share. Edits are stored in this browser.">
+        <div className="form-grid">{websiteFields.map(([name,label,limit])=>{
+          const field=`website.${name}`
+          return <Field key={name} label={label} error={errors.website?.[name]?.message} wide={limit>200}>
+            {limit>200?<textarea {...register(field)} maxLength={limit}/>:<input {...register(field)} type={limit===null?'date':'text'} maxLength={limit??undefined}/>}
+          </Field>
+        })}</div>
+      </Panel>
       <Panel title="Membership defaults" description="Plan durations use the configured timezone and clamp dates to the last valid day of the target month."><div className="form-grid">{select('defaultPlanId','Default plan',[option('','No default plan'),...state.plans.map(p=>option(p.id,p.name+(p.isActive?'':' (inactive)')))])}{input('defaultFee','Default fee override (PHP)',{inputMode:'decimal',placeholder:'Use plan price'})}{input('expirationWarningDays','Expiration warning (days)',{type:'number',min:0,max:365})}{select('timezone','Default timezone',zoneOptions.map(zone=>option(zone)))}{input('duration','Default duration for new plans',{type:'number',min:1,max:120})}{select('durationUnit','Default duration unit',['week','month','quarter','year'].map(v=>option(v)))}</div></Panel>
       <Panel title="Appearance"><div className="form-grid">{select('theme','Color theme',[option('light','Light mode'),option('dark','Dark mode'),option('system','System preference')])}</div></Panel>
       <div className="actions"><button className="btn primary" disabled={Boolean(error)||isSubmitting}>Save settings</button></div>

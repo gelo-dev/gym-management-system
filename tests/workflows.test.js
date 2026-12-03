@@ -184,8 +184,9 @@ describe('analytics and persistence',()=>{
     const old=structuredClone(s)
     delete old.settings.gymHours
     delete old.settings.gymAbout
+    delete old.settings.website
     const restored=parseBackup(JSON.stringify(old))
-    expect(restored.settings).toMatchObject({gymHours:'',gymAbout:''})
+    expect(restored.settings).toMatchObject({gymHours:'',gymAbout:'',website:{equipment:'',eventTitle:'',feedback:'',results:'',management:''}})
     expect(restored.memberships).toEqual([membership])
     expect(restored.payments).toEqual(s.payments)
   })
