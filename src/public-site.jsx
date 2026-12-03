@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { CalendarDays, Clock3, Dumbbell, Mail, MapPin, Menu, Phone, Quote, Trophy, Users, X } from 'lucide-react'
+import { CalendarDays, Clock3, Dumbbell, Mail, MapPin, Menu, Phone, Trophy, Users, X } from 'lucide-react'
 import { useClock, useSession, useStore } from './context'
-import { balance, current, dayKey, eligible, membershipStatus, money, timestamp } from './domain'
+import { balance, current, eligible, membershipStatus, money } from './domain'
 import { Badge, Field, useFormat } from './ui'
-import strengthPhoto from './assets/strength-training.webp'
+import { EquipmentShowcase, EventsShowcase, ReviewShowcase } from './home-showcase'
 
 const links=[['/','Home'],['/about','About Us'],['/gym-plans','Memberships'],['/contact','Contact']]
 function GymBrand({settings,onClick}) {
@@ -13,10 +13,6 @@ function GymBrand({settings,onClick}) {
   </Link>
 }
 function Home({settings}) {
-  const now=useClock()
-  const fmt=useFormat()
-  const {website,timezone}=settings
-  const featureEvent=website.eventTitle&&(!website.eventDate||website.eventDate>=dayKey(now,timezone))
   return <>
     <section className="visitor-hero">
       <div className="visitor-wrap"><p className="visitor-kicker">{settings.gymName}</p><h1>Make time<br/>to train.</h1>
@@ -24,23 +20,9 @@ function Home({settings}) {
         <div className="actions"><Link className="btn primary" to="/gym-plans">Explore memberships</Link><Link className="btn ghost" to="/my-membership">Check my membership</Link></div>
       </div>
     </section>
-    <section className="visitor-wrap gym-equipment" aria-labelledby="equipment-heading">
-      <figure><img src={strengthPhoto} alt="Athlete preparing to lift a loaded barbell" loading="lazy" width="880" height="587"/><figcaption>Illustrative training photo</figcaption></figure>
-      <div><p className="visitor-kicker">Training floor</p><h2 id="equipment-heading">Explore the equipment</h2>
-        {website.equipment?<p className="gym-copy">{website.equipment}</p>:<><p>Ask the gym what equipment is available for your training routine before you visit.</p><ul><li>Free weights, racks, and benches</li><li>Cardio and conditioning equipment</li><li>Strength machines and accessories</li></ul></>}
-        <Link className="visitor-text-link" to="/contact">Ask about equipment</Link>
-      </div>
-    </section>
-    <section className="gym-community"><div className="visitor-wrap gym-card-grid">
-      <article><CalendarDays size={25}/><h2>Upcoming events</h2>
-        {featureEvent?<><h3>{website.eventTitle}</h3>{website.eventDate&&<time dateTime={website.eventDate}>{fmt(timestamp(website.eventDate,timezone))}</time>}{website.eventDetails&&<p className="gym-copy">{website.eventDetails}</p>}</>:<p>There are no events listed right now. Contact the gym to ask about upcoming sessions or community activities.</p>}
-        <Link className="visitor-text-link" to="/contact">{featureEvent?'Ask about this event':'Ask about upcoming events'}</Link>
-      </article>
-      <article><Quote size={25}/><h2>Member feedback</h2>
-        {website.feedback?<figure><blockquote className="gym-copy">{website.feedback}</blockquote>{website.feedbackAttribution&&<figcaption>{website.feedbackAttribution}</figcaption>}</figure>:<p>Tell us what worked for you or what could make your next gym visit better.</p>}
-        <Link className="visitor-text-link" to="/contact">Share your feedback</Link>
-      </article>
-    </div></section>
+    <EquipmentShowcase details={settings.website.equipment}/>
+    <EventsShowcase settings={settings}/>
+    <ReviewShowcase website={settings.website}/>
     <section className="visitor-wrap visitor-next">
       <div><h2>Planning your first visit?</h2><p>Contact the gym to ask about joining, opening hours, or which membership is right for you.</p><Link to="/contact" className="visitor-text-link">Contact the gym</Link></div>
       <div><h2>Already a member?</h2><p>Look up your gym access, renewal date, payment balance, and most recent check-in.</p><Link to="/my-membership" className="visitor-text-link">My membership</Link></div>

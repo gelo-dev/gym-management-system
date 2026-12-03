@@ -80,3 +80,7 @@ The sign-in and overview pages use a locally bundled [gym interior photo from Un
 In **Settings → Website content**, staff can add the actual equipment list, one featured event, an approved member quote, member milestones, and management information. Dated events stop appearing after their scheduled day in the gym's timezone. **Gym information** supplies the location and opening hours. These edits use the existing browser-local storage and travel with exported JSON backups.
 
 The equipment showcase uses an [illustrative training photo from Unsplash](https://images.unsplash.com/photo-1517836357463-d25dfeac3438).
+
+When staff have not entered an event or approved quote, Home shows clearly labeled sample events and fictional reviews with illustrative portraits. The equipment cards provide a sample guide alongside the actual inventory when it has been entered in Settings.
+
+Additional illustrative photography from Unsplash: [cardio equipment](https://images.unsplash.com/photo-1571902943202-507ec2618e8f), [strength machines](https://images.unsplash.com/photo-1540497077202-7c8a3999166f), and [sample](https://images.unsplash.com/photo-1534528741775-53994a69daeb) [review](https://images.unsplash.com/photo-1500648767791-00dcc994a43e) [portraits](https://images.unsplash.com/photo-1531123897727-8f129e1688ce).
