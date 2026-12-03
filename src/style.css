@@ -91,3 +91,67 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
   .entry-form{padding:26px 20px 38px}
 }
 @media print{.site-header,.site-utility,.site-footer{display:none!important}.site-shell main{padding:0}}
+
+/* Public gym website */
+.visitor-site{min-height:100dvh;display:flex;flex-direction:column}
+.visitor-wrap{width:min(100% - 56px,1200px);margin-inline:auto}
+.visitor-header{background:#111113;color:white;position:relative;z-index:12}
+.visitor-header .visitor-wrap,.visitor-footer .visitor-wrap{display:flex;align-items:center;gap:22px;min-height:72px}
+.visitor-brand{display:flex;align-items:center;gap:10px;line-height:1.2;font-size:20px;letter-spacing:-.035em;margin-right:auto}
+.visitor-brand .brand-mark{background:#fff;color:#141414}
+.visitor-header nav{display:flex;align-items:center;gap:24px}
+.visitor-header nav>a{color:#ddd;white-space:nowrap}
+.visitor-header nav>a.active,.visitor-header nav>a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.visitor-header nav>a.btn{background:transparent;color:#fff;border-color:#616166}
+.visitor-header nav>a.btn:hover,.visitor-header nav>a.btn.active{background:#fff;color:#111;text-decoration:none}
+.visitor-toggle{display:none}
+.visitor-main{flex:1;width:100%;max-width:none;padding:0}
+.visitor-hero{padding:clamp(68px,12vw,155px) 0;background:#18181b linear-gradient(90deg,#0a0a0bea,#0a0a0b84 53%,#0a0a0b20);background-image:linear-gradient(90deg,#0a0a0bf0,#0a0a0b90 53%,#0a0a0b30),url('./assets/gym-floor.webp');background-position:center 55%;background-size:cover;color:white}
+.visitor-hero h1{font-size:clamp(64px,10vw,130px);letter-spacing:-.085em;line-height:.86;font-weight:760;margin:14px 0 24px}
+.visitor-kicker{font-size:13px;font-weight:680;text-transform:uppercase;letter-spacing:.14em}
+.visitor-hero p:not(.visitor-kicker){font-size:clamp(16px,2vw,21px);max-width:34ch;color:#eee}
+.visitor-hero .actions,.visitor-about .actions{margin-top:24px}
+.visitor-hero .btn{min-height:42px;padding-inline:15px}
+.visitor-hero .btn.primary{background:#fff;color:#111;border-color:#fff}
+.visitor-hero .btn.ghost{background:#18181b95;border-color:#ffffff8c;color:white}
+.visitor-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:45px;padding-block:44px}
+.visitor-next p{color:var(--secondary);margin:9px 0 14px;max-width:50ch}
+.visitor-text-link,.visitor-contact a{text-decoration:underline;text-underline-offset:3px}
+.visitor-footer{border-top:1px solid var(--border);background:var(--surface);color:var(--secondary)}
+.visitor-footer strong{margin-right:auto;color:var(--text)}
+.visitor-footer a:hover{text-decoration:underline}
+.visitor-page{padding-block:clamp(38px,7vw,84px)}
+.visitor-page h1{font-size:clamp(39px,6vw,72px);line-height:1.02}
+.visitor-lead{font-size:clamp(16px,2vw,19px);color:var(--secondary);max-width:60ch;margin:14px 0 26px;white-space:pre-line;overflow-wrap:anywhere}
+.visitor-about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,75px)}
+.visitor-about .visitor-kicker{margin-bottom:12px}
+.visitor-about-photo{min-height:360px;border-radius:9px;background:#18181b url('./assets/gym-floor.webp') center/cover}
+.visitor-contact,.visitor-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:25px 0}
+.visitor-contact>div,.visitor-plans article,.visitor-lookup form,.visitor-summary{border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:22px;min-width:0}
+.visitor-contact dt{display:flex;align-items:center;gap:8px;font-weight:650}
+.visitor-contact dd{margin:10px 0 0;color:var(--secondary);white-space:pre-line;overflow-wrap:anywhere}
+.visitor-plans article{display:grid;align-content:start;gap:10px}
+.visitor-plans article>p{color:var(--secondary)}
+.visitor-price strong{font-size:25px;letter-spacing:-.045em;color:var(--text)}
+.visitor-lookup{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+.visitor-lookup form{display:grid;gap:13px}
+.visitor-summary{display:grid;gap:14px;overflow-wrap:anywhere}
+.visitor-summary-head{display:flex;align-items:start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.visitor-summary-head p,.visitor-summary dt{color:var(--muted);font-size:13px}
+.visitor-summary dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:13px;border-block:1px solid var(--border)}
+.visitor-summary dd{margin:2px 0 0;font-weight:560}
+@media(max-width:760px){
+  .visitor-wrap{width:calc(100% - 28px)}
+  .visitor-header .visitor-wrap{min-height:62px}
+  .visitor-header nav{display:none}
+  .visitor-header nav.is-open{display:grid;gap:0;position:absolute;inset:100% 0 auto;background:#111113;padding:8px 14px 14px;border-top:1px solid #39393b}
+  .visitor-header nav>a{padding:10px 4px}
+  .visitor-header nav>a.btn{justify-self:start;padding-inline:12px}
+  .visitor-toggle{display:inline-flex;color:white}
+  .visitor-toggle:hover:not(:disabled){background:#27272a}
+  .visitor-hero{background-position:62% center}
+  .visitor-next,.visitor-about,.visitor-lookup{grid-template-columns:minmax(0,1fr)}
+  .visitor-next{gap:24px;padding-block:30px}
+  .visitor-about-photo{min-height:225px}
+  .visitor-footer .visitor-wrap{min-height:0;gap:12px;flex-wrap:wrap;padding-block:15px}
+}

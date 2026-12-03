@@ -171,6 +171,16 @@ describe('analytics and persistence',()=>{
     expect(()=>commit(storage,after,draft=>{addMembership(draft,member.id,term(),NOW)})).toThrow('overlap')
     expect(openStorage(storage).snapshot).toBe(after.snapshot)
   })
+  it('opens older backups without public-site fields and preserves their records',()=>{
+    const membership=addMembership(s,member.id,term({amount:'800'}),NOW)
+    const old=structuredClone(s)
+    delete old.settings.gymHours
+    delete old.settings.gymAbout
+    const restored=parseBackup(JSON.stringify(old))
+    expect(restored.settings).toMatchObject({gymHours:'',gymAbout:''})
+    expect(restored.memberships).toEqual([membership])
+    expect(restored.payments).toEqual(s.payments)
+  })
   it('round-trips a backup and rejects corrupted, incompatible or orphaned data',()=>{
     addMembership(s,member.id,term({amount:'800'}),NOW)
     expect(parseBackup(serialize(s))).toEqual(s)

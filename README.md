@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The demo username is `admin` and the password is `admin123`. The sign-in and route gate are demonstration features. Anyone with browser access can inspect or edit the underlying records. Use fictional data and avoid entering real passwords, sensitive identity information, or payment credentials.
+Open the local URL printed by Vite. The gym website opens first. Use **Staff sign-in** in the footer to reach the admin workspace. The demo username is `admin` and the password is `admin123`. The sign-in and route gate are demonstration features. Anyone with browser access can inspect or edit the underlying records. Use fictional data and avoid entering real passwords, sensitive identity information, or payment credentials.
 
 | Command | Purpose |
 | --- | --- |
@@ -22,6 +22,12 @@ Open the local URL printed by Vite. The demo username is `admin` and the passwor
 | `npm run preview` | Serve the production build locally |
 
 The production build can be served by a static file server. Hash-based routes allow direct navigation to profiles without server rewrites. Fonts and UI assets are bundled locally. The application makes no external service requests for core workflows. Opening or reloading the site requires access to its static files.
+
+## Gym website and member lookup
+
+Visitors can open Home, About Us, Memberships, Contact, and My Membership. Staff can update the gym name, introduction, opening hours, address, email, and phone in **Settings → Gym information**. Active membership plans appear on the public Memberships page.
+
+**My Membership** uses a member code and registered phone number to display access status, dates, payment balance, and the most recent check-in from the current browser. **Try demo member** opens a fictional sample when demo data is available. Lookup is for demonstrations. It provides no secure member authentication or syncing across devices. A public launch with actual member records would require authenticated accounts and a shared backend.
 
 ## Staff workflows
 

@@ -6,7 +6,7 @@ export const methods = ['Cash', 'GCash', 'Maya', 'Bank Transfer', 'Other']
 export const categories = ['Electricity','Water','Rent','Equipment','Maintenance','Cleaning Supplies','Staff Salary','Other']
 export const statuses = ['Active','Expiring Soon','Expired','Upcoming','Pending Payment','Cancelled','No Membership']
 export const defaults = {
-  gymName:'Iron District Gym', gymAddress:'', gymPhone:'', gymEmail:'', gymLogo:'',
+  gymName:'Iron District Gym', gymAddress:'', gymPhone:'', gymEmail:'', gymLogo:'', gymHours:'', gymAbout:'',
   defaultPlanId:'standard', defaultFee:'', expirationWarningDays:7, timezone:'Asia/Manila',
   theme:'light', duration:1, durationUnit:'month', lastBackupAt:null, schemaVersion:1,
 }
