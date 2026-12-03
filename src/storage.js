@@ -19,7 +19,7 @@ const schema=z.object({
   attendance:z.array(record.extend({memberId:key,checkInAt:instant,checkOutAt:nullable,overrideReason:string})),
   expenses:z.array(record.extend({title:key,category:z.enum(categories),amountCentavos:amount.min(1),expenseDate:instant,paymentMethod:method,notes:string,voidedAt:nullable,voidReason:string.optional()})),
   notifications:z.array(record.extend({memberId:key,membershipId:key,type:key,message:key,isRead:z.boolean()})),
-  settings:z.object({gymName:key,gymAddress:string,gymPhone:string,gymEmail:string,gymHours:string.default(''),gymAbout:string.default(''),gymLogo:string.regex(/^(|data:image\/(png|jpeg|webp|gif);base64,[a-zA-Z0-9+/=]+)$/),defaultPlanId:string,defaultFee:string.regex(/^(|\d+(\.\d{1,2})?)$/),expirationWarningDays:z.number().int().min(0).max(365),timezone:key,theme:z.enum(['light','dark','system']),duration:z.number().int().min(1).max(120),durationUnit:unit,lastBackupAt:nullable,schemaVersion:z.literal(1)})
+  settings:z.object({gymName:key.transform(name=>name==='Iron District Gym'?defaults.gymName:name),gymAddress:string,gymPhone:string,gymEmail:string,gymHours:string.default(''),gymAbout:string.default(''),gymLogo:string.regex(/^(|data:image\/(png|jpeg|webp|gif);base64,[a-zA-Z0-9+/=]+)$/),defaultPlanId:string,defaultFee:string.regex(/^(|\d+(\.\d{1,2})?)$/),expirationWarningDays:z.number().int().min(0).max(365),timezone:key,theme:z.enum(['light','dark','system']),duration:z.number().int().min(1).max(120),durationUnit:unit,lastBackupAt:nullable,schemaVersion:z.literal(1)})
 })
 export function validate(raw) {
   const s=schema.parse(raw)

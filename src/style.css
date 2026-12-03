@@ -35,7 +35,7 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
 .site-group>button{gap:5px}
 .site-account{gap:9px}
 .site-account .icon-btn,.site-account .profile-trigger{color:#fff}
-.site-account .icon-btn:hover{background:#27272a}
+.site-account .icon-btn:is(:hover,:focus-visible):not(:disabled){background:#27272a;color:#fff}
 .site-account .profile-menu{color:var(--text)}
 .site-dropdown{position:absolute;top:100%;right:0;min-width:192px;padding:6px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 9px 24px #0002;border-radius:7px}
 .site-dropdown a{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:5px;white-space:nowrap}
@@ -54,9 +54,6 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
 .home-hero p{font-size:13px;font-weight:660;text-transform:uppercase;letter-spacing:.12em;color:#f1f1f1}
 .home-hero h1,.entry-image h1{font-size:clamp(43px,7vw,84px);line-height:1;letter-spacing:-.075em;margin:9px 0 18px;font-weight:730}
 .home-hero .btn{min-height:39px}
-.home-hero .btn.primary{background:#fff;border-color:#fff;color:#111113}
-.home-hero .btn.ghost{background:#171719a8;color:#fff;border-color:#ffffff70}
-.home-hero .btn.ghost:hover{background:#27272a}
 .home-section{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:27px}
 .home-section h2{font-size:24px}
 .entry{background:var(--surface);min-height:100dvh}
@@ -73,7 +70,7 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
 @media(max-width:760px){
   .site-navbar,.entry>header{min-height:59px;padding:0 14px;gap:10px}
   .site-toggle{display:inline-flex;color:#fff}
-  .site-toggle:hover:not(:disabled){background:#27272a}
+  .site-toggle:is(:hover,:focus-visible):not(:disabled){background:#27272a;color:#fff}
   .site-nav{display:none}
   .site-nav.is-open{position:absolute;inset:100% 0 auto;display:grid;gap:0;background:#111113;padding:6px 14px 14px;border-top:1px solid #39393b}
   .site-nav>a,.site-group>button{padding:9px 4px}
@@ -103,7 +100,7 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
 .visitor-header nav>a{color:#ddd;white-space:nowrap}
 .visitor-header nav>a.active,.visitor-header nav>a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 .visitor-header nav>a.btn{background:transparent;color:#fff;border-color:#616166}
-.visitor-header nav>a.btn:hover,.visitor-header nav>a.btn.active{background:#fff;color:#111;text-decoration:none}
+.visitor-header nav>a.btn:is(:hover,:focus-visible,.active){background:#fff;color:#111;text-decoration:none}
 .visitor-toggle{display:none}
 .visitor-main{flex:1;width:100%;max-width:none;padding:0}
 .visitor-hero{padding:clamp(68px,12vw,155px) 0;background:#18181b linear-gradient(90deg,#0a0a0bea,#0a0a0b84 53%,#0a0a0b20);background-image:linear-gradient(90deg,#0a0a0bf0,#0a0a0b90 53%,#0a0a0b30),url('./assets/gym-floor.webp');background-position:center 55%;background-size:cover;color:white}
@@ -112,8 +109,10 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
 .visitor-hero p:not(.visitor-kicker){font-size:clamp(16px,2vw,21px);max-width:34ch;color:#eee}
 .visitor-hero .actions,.visitor-about .actions{margin-top:24px}
 .visitor-hero .btn{min-height:42px;padding-inline:15px}
-.visitor-hero .btn.primary{background:#fff;color:#111;border-color:#fff}
-.visitor-hero .btn.ghost{background:#18181b95;border-color:#ffffff8c;color:white}
+:is(.home-hero,.visitor-hero) .btn.primary{background:#fff;color:#111113;border-color:#fff}
+:is(.home-hero,.visitor-hero) .btn.primary:is(:hover,:focus-visible){background:#e4e4e7;color:#111113;border-color:#e4e4e7;opacity:1}
+:is(.home-hero,.visitor-hero) .btn.ghost{background:#18181b95;color:#fff;border-color:#ffffff8c}
+:is(.home-hero,.visitor-hero) .btn.ghost:is(:hover,:focus-visible){background:#fff;color:#111113;border-color:#fff}
 .visitor-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:45px;padding-block:44px}
 .visitor-next p{color:var(--secondary);margin:9px 0 14px;max-width:50ch}
 .visitor-text-link,.visitor-contact a{text-decoration:underline;text-underline-offset:3px}
@@ -148,7 +147,7 @@ dialog{margin:auto;background:var(--surface);color:var(--text);border:1px solid 
   .visitor-header nav>a{padding:10px 4px}
   .visitor-header nav>a.btn{justify-self:start;padding-inline:12px}
   .visitor-toggle{display:inline-flex;color:white}
-  .visitor-toggle:hover:not(:disabled){background:#27272a}
+  .visitor-toggle:is(:hover,:focus-visible):not(:disabled){background:#27272a;color:#fff}
   .visitor-hero{background-position:62% center}
   .visitor-next,.visitor-about,.visitor-lookup{grid-template-columns:minmax(0,1fr)}
   .visitor-next{gap:24px;padding-block:30px}

@@ -171,6 +171,14 @@ describe('analytics and persistence',()=>{
     expect(()=>commit(storage,after,draft=>{addMembership(draft,member.id,term(),NOW)})).toThrow('overlap')
     expect(openStorage(storage).snapshot).toBe(after.snapshot)
   })
+  it('renames the old default gym while preserving custom names and records',()=>{
+    const storage=mockStorage()
+    storage.setItem(storageKey,JSON.stringify({...s,settings:{...s.settings,gymName:'Iron District Gym'}}))
+    expect(openStorage(storage).state.settings.gymName).toBe('AG Fitness GYM')
+    expect(openStorage(storage).state.members).toEqual(s.members)
+    storage.setItem(storageKey,JSON.stringify({...s,settings:{...s.settings,gymName:'My Gym'}}))
+    expect(openStorage(storage).state.settings.gymName).toBe('My Gym')
+  })
   it('opens older backups without public-site fields and preserves their records',()=>{
     const membership=addMembership(s,member.id,term({amount:'800'}),NOW)
     const old=structuredClone(s)
